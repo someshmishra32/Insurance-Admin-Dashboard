@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_common_riders",
+  "displayName": "Rider",
+  "description": "Optional insurance rider",
+  "icon": "plus-circle",
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 150
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "additionalCost": {
+      "type": "decimal",
+      "min": 0,
+      "description": "Additional premium for rider"
+    },
+    "coverage": {
+      "type": "decimal",
+      "description": "Coverage amount for rider"
+    }
+  }
+}

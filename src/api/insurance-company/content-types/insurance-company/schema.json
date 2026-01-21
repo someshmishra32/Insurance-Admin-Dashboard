@@ -1,0 +1,136 @@
+{
+  "kind": "collectionType",
+  "collectionName": "insurance_companies",
+  "info": {
+    "singularName": "insurance-company",
+    "pluralName": "insurance-companies",
+    "displayName": "Insurance Company",
+    "description": "Insurance providers and their details"
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true,
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": false
+    }
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "maxLength": 150,
+      "index": true
+    },
+    "isinCode": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "maxLength": 12,
+      "minLength": 12,
+      "index": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true,
+      "unique": true
+    },
+    "logo": {
+      "allowedTypes": [
+        "images"
+      ],
+      "type": "media",
+      "multiple": false
+    },
+    "website": {
+      "type": "string",
+      "required": true
+    },
+    "establishedYear": {
+      "type": "integer",
+      "min": 1800,
+      "max": 2100
+    },
+    "claimSettlementRatio": {
+      "type": "decimal",
+      "min": 0,
+      "max": 100,
+      "description": "Settlement ratio as percentage"
+    },
+    "avgApprovalTime": {
+      "type": "string",
+      "enum": [
+        "Within 1 hour",
+        "Within 24 hours",
+        "Within 48 hours",
+        "Within 5 days",
+        "Within 10 days"
+      ]
+    },
+    "hospitalNetwork": {
+      "type": "integer",
+      "min": 0,
+      "description": "Number of hospitals in network"
+    },
+    "rating": {
+      "type": "decimal",
+      "min": 0,
+      "max": 5,
+      "private": true,
+      "description": "Customer rating out of 5"
+    },
+    "description": {
+      "type": "richtext",
+      "required": true
+    },
+    "disclaimerTemplates": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::disclaimer-template.disclaimer-template"
+    },
+    "products": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::insurance-product.insurance-product",
+      "mappedBy": "company"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "Active",
+        "Inactive",
+        "Suspended"
+      ],
+      "default": "Active",
+      "required": true,
+      "index": true
+    },
+    "isVerified": {
+      "type": "boolean",
+      "default": false,
+      "description": "IRDAI verified and approved"
+    },
+    "regulatoryNotes": {
+      "type": "text",
+      "description": "IRDAI compliance notes and requirements"
+    },
+    "headquarter": {
+      "type": "string"
+    },
+    "contactEmail": {
+      "type": "email"
+    },
+    "contactPhone": {
+      "type": "string"
+    },
+    "keyMetrics": {
+      "type": "component",
+      "repeatable": true,
+      "component": "common.metric"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+    "collectionName": "components_common_examples",
+    "displayName": "Example",
+    "icon": "quote",
+    "attributes": {
+        "text": {
+            "type": "text",
+            "required": true
+        },
+        "description": {
+            "type": "string"
+        }
+    }
+}

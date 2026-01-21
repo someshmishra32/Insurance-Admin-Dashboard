@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_compliance_forbidden_word_matches",
+  "displayName": "Forbidden Word Match",
+  "description": "Detected forbidden word in content",
+  "icon": "ban",
+  "attributes": {
+    "word": {
+      "type": "string",
+      "required": true
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": [
+        "Misleading Claim",
+        "Guaranteed Promise",
+        "Prohibited Term",
+        "Data Privacy Violation",
+        "Regulatory Violation"
+      ],
+      "required": true
+    },
+    "context": {
+      "type": "text",
+      "description": "Context where word was found"
+    },
+    "replacement": {
+      "type": "string",
+      "description": "Suggested replacement"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "collectionName": "components_compliance_disclaimers",
+  "displayName": "Disclaimer",
+  "description": "Auto-injected legal disclaimer",
+  "icon": "file-text",
+  "attributes": {
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "General Disclaimer",
+        "IRDAI Notice",
+        "Tax Benefits",
+        "Claims Process",
+        "Data Privacy",
+        "Custom"
+      ],
+      "required": true
+    },
+    "text": {
+      "type": "richtext",
+      "required": true
+    },
+    "placement": {
+      "type": "enumeration",
+      "enum": [
+        "Top",
+        "Bottom",
+        "Inline",
+        "Popup"
+      ],
+      "default": "Bottom"
+    },
+    "priority": {
+      "type": "integer",
+      "min": 1,
+      "max": 10,
+      "default": 5
+    }
+  }
+}

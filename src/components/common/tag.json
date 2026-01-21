@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_common_tags",
+  "displayName": "Tag",
+  "description": "",
+  "icon": "label",
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 50
+    },
+    "slug": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

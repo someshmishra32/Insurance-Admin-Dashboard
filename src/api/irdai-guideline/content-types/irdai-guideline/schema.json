@@ -1,0 +1,117 @@
+{
+  "kind": "collectionType",
+  "collectionName": "irdai_guidelines",
+  "info": {
+    "singularName": "irdai-guideline",
+    "pluralName": "irdai-guidelines",
+    "displayName": "IRDAI Guideline",
+    "description": "IRDAI regulations and guidelines tracker"
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true,
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "guidelineCode": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "maxLength": 50,
+      "index": true
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 300
+    },
+    "description": {
+      "type": "richtext",
+      "required": true
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": [
+        "Advertising",
+        "Claims Management",
+        "Underwriting",
+        "Customer Service",
+        "Complaints",
+        "Data Protection",
+        "Digital Business",
+        "Transparency",
+        "Governance"
+      ],
+      "required": true,
+      "index": true
+    },
+    "version": {
+      "type": "string",
+      "required": true,
+      "description": "Guideline version number"
+    },
+    "effectiveDate": {
+      "type": "datetime",
+      "required": true
+    },
+    "expiryDate": {
+      "type": "datetime",
+      "description": "When guideline expires or is superseded"
+    },
+    "keyPoints": {
+      "type": "component",
+      "repeatable": true,
+      "component": "common.key-point",
+      "description": "Main requirements from guideline"
+    },
+    "complianceChecklist": {
+      "type": "component",
+      "repeatable": true,
+      "component": "common.checklist-item",
+      "description": "Items to check for compliance"
+    },
+    "relatedRules": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::compliance-rule.compliance-rule",
+      "description": "Compliance rules based on this guideline"
+    },
+    "relatedDisclaimers": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::disclaimer-template.disclaimer-template",
+      "description": "Disclaimers required by this guideline"
+    },
+    "documentUrl": {
+      "type": "string",
+      "description": "Link to official IRDAI document"
+    },
+    "documentFile": {
+      "allowedTypes": [
+        "files"
+      ],
+      "type": "media",
+      "multiple": false
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "Active",
+        "Superseded",
+        "Pending",
+        "Archived"
+      ],
+      "default": "Active",
+      "required": true,
+      "index": true
+    },
+    "lastReviewedAt": {
+      "type": "datetime"
+    },
+    "reviewedBy": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    }
+  }
+}

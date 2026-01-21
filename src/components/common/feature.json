@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_common_features",
+  "displayName": "Feature",
+  "description": "Insurance product feature",
+  "icon": "check-circle",
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 100
+    },
+    "description": {
+      "type": "text",
+      "required": true,
+      "maxLength": 300
+    },
+    "isHighlight": {
+      "type": "boolean",
+      "default": false,
+      "description": "Show as highlighted feature"
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "kind": "collectionType",
+  "collectionName": "disclaimer_templates",
+  "info": {
+    "singularName": "disclaimer-template",
+    "pluralName": "disclaimer-templates",
+    "displayName": "Disclaimer Template",
+    "description": "Pre-approved disclaimer templates for different contexts"
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true,
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "maxLength": 200,
+      "index": true
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": [
+        "General Insurance",
+        "Tax Benefits",
+        "Medical Claims",
+        "Claims Process",
+        "Underwriting",
+        "Data Privacy",
+        "IRDAI Notice",
+        "Investment Risk",
+        "Comparison",
+        "Custom"
+      ],
+      "required": true,
+      "index": true
+    },
+    "language": {
+      "type": "enumeration",
+      "enum": [
+        "English",
+        "Hindi",
+        "Gujarati",
+        "Marathi"
+      ],
+      "default": "English",
+      "required": true
+    },
+    "content": {
+      "type": "richtext",
+      "required": true,
+      "description": "Full disclaimer text (IRDAI approved)"
+    },
+    "shortVersion": {
+      "type": "text",
+      "description": "Shorter version for inline disclaimers"
+    },
+    "placement": {
+      "type": "enumeration",
+      "enum": [
+        "Top",
+        "Bottom",
+        "Inline",
+        "Popup",
+        "Modal",
+        "Footer"
+      ],
+      "default": "Bottom"
+    },
+    "applicableToContentTypes": {
+      "type": "enumeration",
+      "enum": [
+        "Blog Post",
+        "Product Description",
+        "Comparison",
+        "Calculator",
+        "Email",
+        "Advertisement",
+        "All"
+      ]
+    },
+    "priority": {
+      "type": "integer",
+      "min": 1,
+      "max": 10,
+      "default": 5,
+      "description": "Display order if multiple disclaimers apply"
+    },
+    "irdaiCode": {
+      "type": "string",
+      "description": "IRDAI guideline code this addresses"
+    },
+    "approvedBy": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "description": "Compliance officer who approved"
+    },
+    "approvedAt": {
+      "type": "datetime"
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true,
+      "index": true
+    },
+    "effectiveDate": {
+      "type": "datetime",
+      "description": "When disclaimer became effective"
+    },
+    "expiryDate": {
+      "type": "datetime",
+      "description": "When disclaimer expires (if applicable)"
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "kind": "collectionType",
+  "collectionName": "compliance_rules",
+  "info": {
+    "singularName": "compliance-rule",
+    "pluralName": "compliance-rules",
+    "displayName": "Compliance Rule",
+    "description": "Configurable rules for content compliance checking"
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true,
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "maxLength": 200,
+      "index": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": [
+        "Misleading Claims",
+        "Forbidden Terms",
+        "Data Privacy",
+        "Tax Benefits",
+        "Medical Claims",
+        "Regulatory Violation",
+        "General IRDAI",
+        "DPDP Act",
+        "Custom"
+      ],
+      "required": true,
+      "index": true
+    },
+    "severity": {
+      "type": "enumeration",
+      "enum": [
+        "Critical",
+        "High",
+        "Medium",
+        "Low",
+        "Warning"
+      ],
+      "default": "Medium",
+      "required": true
+    },
+    "pattern": {
+      "type": "text",
+      "required": true,
+      "description": "Regex pattern to match against content"
+    },
+    "testContent": {
+      "type": "text",
+      "description": "Example text that matches this rule"
+    },
+    "suggestion": {
+      "type": "richtext",
+      "description": "Suggested replacement or fix"
+    },
+    "irdaiReference": {
+      "type": "string",
+      "description": "IRDAI guideline number/section"
+    },
+    "applicableToContentTypes": {
+      "type": "enumeration",
+      "enum": [
+        "Blog Post",
+        "Product Description",
+        "Company Description",
+        "Email",
+        "Advertisement",
+        "Social Media",
+        "All"
+      ],
+      "default": "All"
+    },
+    "autoFix": {
+      "type": "boolean",
+      "default": false,
+      "description": "Automatically fix if possible"
+    },
+    "autoFixReplacement": {
+      "type": "text",
+      "description": "Replacement text for auto-fix"
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true,
+      "index": true
+    },
+    "createdBy": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "lastModifiedBy": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    }
+  }
+}

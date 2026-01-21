@@ -1,0 +1,14 @@
+{
+    "collectionName": "components_common_key_points",
+    "displayName": "Key Point",
+    "icon": "key",
+    "attributes": {
+        "point": {
+            "type": "text",
+            "required": true
+        },
+        "reference": {
+            "type": "string"
+        }
+    }
+}

@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_common_premium_ranges",
+  "displayName": "Premium Range",
+  "description": "Min and max premium prices",
+  "icon": "dollar-sign",
+  "attributes": {
+    "minPremium": {
+      "type": "decimal",
+      "required": true,
+      "min": 0
+    },
+    "maxPremium": {
+      "type": "decimal",
+      "required": true,
+      "min": 0
+    },
+    "currency": {
+      "type": "enumeration",
+      "enum": [
+        "INR",
+        "USD"
+      ],
+      "default": "INR"
+    },
+    "frequency": {
+      "type": "enumeration",
+      "enum": [
+        "Monthly",
+        "Quarterly",
+        "Half-yearly",
+        "Annual"
+      ],
+      "default": "Annual"
+    }
+  }
+}

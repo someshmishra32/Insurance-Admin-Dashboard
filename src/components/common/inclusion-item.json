@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_common_inclusion_items",
+  "displayName": "Inclusion Item",
+  "description": "What's included in policy",
+  "icon": "check",
+  "attributes": {
+    "text": {
+      "type": "text",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    }
+  }
+}

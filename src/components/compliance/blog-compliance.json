@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_compliance_blog_compliance",
+  "displayName": "Blog Compliance",
+  "description": "Compliance details for blog posts",
+  "icon": "shield-check",
+  "attributes": {
+    "disclaimer": {
+      "type": "richtext",
+      "required": true,
+      "description": "Legal disclaimer for article"
+    },
+    "irdaiApproved": {
+      "type": "boolean",
+      "default": false,
+      "description": "IRDAI reviewed and approved"
+    },
+    "reviewedBy": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "reviewedAt": {
+      "type": "datetime"
+    },
+    "complianceNotes": {
+      "type": "text"
+    },
+    "dpdpConsent": {
+      "type": "boolean",
+      "default": false,
+      "description": "DPDP Act compliant"
+    }
+  }
+}

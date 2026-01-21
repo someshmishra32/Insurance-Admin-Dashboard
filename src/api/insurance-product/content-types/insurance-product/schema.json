@@ -1,0 +1,139 @@
+{
+  "kind": "collectionType",
+  "collectionName": "insurance_products",
+  "info": {
+    "singularName": "insurance-product",
+    "pluralName": "insurance-products",
+    "displayName": "Insurance Product",
+    "description": "Insurance plans and products offered by companies"
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true,
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": false
+    }
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200,
+      "index": true
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "Term Insurance",
+        "Health Insurance",
+        "ULIP",
+        "Endowment",
+        "Whole Life",
+        "Pension",
+        "Travel",
+        "Critical Illness"
+      ],
+      "required": true,
+      "index": true
+    },
+    "company": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::insurance-company.insurance-company",
+      "required": true,
+      "inversedBy": "products"
+    },
+    "description": {
+      "type": "richtext",
+      "required": true
+    },
+    "disclaimerTemplates": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::disclaimer-template.disclaimer-template"
+    },
+    "coverage": {
+      "type": "decimal",
+      "required": true,
+      "description": "Coverage amount in rupees"
+    },
+    "minimumAge": {
+      "type": "integer",
+      "min": 0,
+      "max": 100,
+      "default": 18
+    },
+    "maximumAge": {
+      "type": "integer",
+      "min": 0,
+      "max": 100,
+      "default": 65
+    },
+    "premiumRange": {
+      "type": "component",
+      "component": "common.premium-range",
+      "required": true
+    },
+    "features": {
+      "type": "component",
+      "repeatable": true,
+      "component": "common.feature",
+      "required": true
+    },
+    "riders": {
+      "type": "component",
+      "repeatable": true,
+      "component": "common.rider"
+    },
+    "brochureUrl": {
+      "type": "string",
+      "description": "URL to product brochure PDF"
+    },
+    "brochureFile": {
+      "allowedTypes": [
+        "files"
+      ],
+      "type": "media",
+      "multiple": false
+    },
+    "complianceNotes": {
+      "type": "richtext",
+      "description": "IRDAI compliance requirements"
+    },
+    "approvalStatus": {
+      "type": "enumeration",
+      "enum": [
+        "Pending",
+        "Approved",
+        "Rejected",
+        "Discontinued"
+      ],
+      "default": "Pending",
+      "required": true
+    },
+    "approvalDate": {
+      "type": "datetime"
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true,
+      "index": true
+    },
+    "comparableProducts": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::insurance-product.insurance-product"
+    },
+    "inclusionsExclusions": {
+      "type": "component",
+      "component": "common.inclusions-exclusions"
+    },
+    "taxBenefits": {
+      "type": "text",
+      "description": "Tax benefits under Section 80C, etc."
+    }
+  }
+}

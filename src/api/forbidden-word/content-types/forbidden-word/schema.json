@@ -1,0 +1,108 @@
+{
+  "kind": "collectionType",
+  "collectionName": "forbidden_words",
+  "info": {
+    "singularName": "forbidden-word",
+    "pluralName": "forbidden-words",
+    "displayName": "Forbidden Word",
+    "description": "Database of prohibited terms in insurance content"
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true,
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "word": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "maxLength": 200,
+      "index": true
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": [
+        "Guaranteed Promise",
+        "Misleading Claim",
+        "Prohibited Term",
+        "Medical Claim",
+        "Tax Claim",
+        "Data Privacy Violation",
+        "Regulatory Violation",
+        "Marketing Violation"
+      ],
+      "required": true,
+      "index": true
+    },
+    "severity": {
+      "type": "enumeration",
+      "enum": [
+        "Critical",
+        "High",
+        "Medium",
+        "Low"
+      ],
+      "default": "High",
+      "required": true
+    },
+    "reason": {
+      "type": "text",
+      "required": true,
+      "description": "Why this word is prohibited"
+    },
+    "irdaiReference": {
+      "type": "string",
+      "description": "IRDAI guideline this violates"
+    },
+    "suggestedReplacement": {
+      "type": "text",
+      "description": "Better wording to use instead"
+    },
+    "examples": {
+      "type": "component",
+      "repeatable": true,
+      "component": "common.example"
+    },
+    "applicableToLanguages": {
+      "type": "enumeration",
+      "enum": [
+        "English",
+        "Hindi",
+        "All"
+      ],
+      "default": "All"
+    },
+    "applicableToContentTypes": {
+      "type": "enumeration",
+      "enum": [
+        "Blog Post",
+        "Product Description",
+        "Company Description",
+        "Email",
+        "Advertisement",
+        "All"
+      ],
+      "default": "All"
+    },
+    "caseSensitive": {
+      "type": "boolean",
+      "default": false
+    },
+    "wholeWordOnly": {
+      "type": "boolean",
+      "default": true,
+      "description": "Must match whole word, not substring"
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true,
+      "index": true
+    },
+    "createdBy": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    }
+  }
+}

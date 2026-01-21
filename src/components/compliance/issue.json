@@ -1,0 +1,42 @@
+{
+  "collectionName": "components_compliance_issues",
+  "displayName": "Compliance Issue",
+  "description": "Flagged compliance issue",
+  "icon": "alert-triangle",
+  "attributes": {
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "Forbidden Word",
+        "Missing Disclaimer",
+        "Misleading Claim",
+        "Data Privacy",
+        "IRDAI Violation",
+        "Other"
+      ],
+      "required": true
+    },
+    "severity": {
+      "type": "enumeration",
+      "enum": [
+        "Critical",
+        "High",
+        "Medium",
+        "Low"
+      ],
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "suggestion": {
+      "type": "text",
+      "description": "Suggested fix"
+    },
+    "resolved": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_common_inclusions_exclusions",
+  "displayName": "Inclusions Exclusions",
+  "description": "What's included and excluded in insurance",
+  "icon": "list",
+  "attributes": {
+    "inclusions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "common.inclusion-item"
+    },
+    "exclusions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "common.exclusion-item"
+    }
+  }
+}

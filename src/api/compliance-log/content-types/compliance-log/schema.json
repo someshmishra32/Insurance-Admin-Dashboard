@@ -1,0 +1,89 @@
+{
+  "kind": "collectionType",
+  "collectionName": "compliance_logs",
+  "info": {
+    "singularName": "compliance-log",
+    "pluralName": "compliance-logs",
+    "displayName": "Compliance Log",
+    "description": "Track all compliance checks and approvals"
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": false
+    }
+  },
+  "attributes": {
+    "content": {
+      "type": "text",
+      "required": true
+    },
+    "contentType": {
+      "type": "enumeration",
+      "enum": [
+        "Blog Post",
+        "Product Description",
+        "Company Details",
+        "Email",
+        "Advertisement"
+      ],
+      "required": true
+    },
+    "contentId": {
+      "type": "string",
+      "required": true
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "Approved",
+        "Flagged",
+        "Rejected",
+        "Pending Review"
+      ],
+      "required": true,
+      "index": true
+    },
+    "checkedBy": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "issues": {
+      "type": "component",
+      "repeatable": true,
+      "component": "compliance.issue"
+    },
+    "forbiddenWordsFound": {
+      "type": "component",
+      "repeatable": true,
+      "component": "compliance.forbidden-word-match"
+    },
+    "disclaimersAdded": {
+      "type": "component",
+      "repeatable": true,
+      "component": "compliance.disclaimer"
+    },
+    "irdaiReference": {
+      "type": "string",
+      "description": "IRDAI guideline reference"
+    },
+    "dpdpCompliant": {
+      "type": "boolean",
+      "default": false,
+      "description": "Compliant with Digital Personal Data Protection Act"
+    },
+    "reviewNotes": {
+      "type": "richtext"
+    },
+    "approvedAt": {
+      "type": "datetime"
+    },
+    "rejectionReason": {
+      "type": "text"
+    }
+  }
+}

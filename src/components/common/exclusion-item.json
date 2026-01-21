@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_common_exclusion_items",
+  "displayName": "Exclusion Item",
+  "description": "What's excluded from policy",
+  "icon": "x",
+  "attributes": {
+    "text": {
+      "type": "text",
+      "required": true
+    },
+    "reason": {
+      "type": "text"
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "kind": "collectionType",
+  "collectionName": "leads",
+  "info": {
+    "singularName": "lead",
+    "pluralName": "leads",
+    "displayName": "Lead",
+    "description": "Customer leads from website forms"
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": false
+    }
+  },
+  "attributes": {
+    "email": {
+      "type": "email",
+      "required": true,
+      "unique": false,
+      "index": true
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 150
+    },
+    "phone": {
+      "type": "string",
+      "required": true,
+      "maxLength": 20,
+      "minLength": 10,
+      "index": true
+    },
+    "insuranceType": {
+      "type": "enumeration",
+      "enum": [
+        "Term Insurance",
+        "Health Insurance",
+        "ULIP",
+        "Endowment",
+        "Not Sure",
+        "Multiple"
+      ],
+      "required": true
+    },
+    "coverageAmount": {
+      "type": "decimal",
+      "description": "Desired coverage in rupees"
+    },
+    "source": {
+      "type": "enumeration",
+      "enum": [
+        "Website Form",
+        "WhatsApp",
+        "Email",
+        "Phone",
+        "Blog",
+        "Comparison Tool",
+        "Calculator",
+        "Referral",
+        "Other"
+      ],
+      "required": true,
+      "index": true
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "New",
+        "Contacted",
+        "Qualified",
+        "Proposal Sent",
+        "Converted",
+        "Lost",
+        "Do Not Contact"
+      ],
+      "default": "New",
+      "required": true,
+      "index": true
+    },
+    "priority": {
+      "type": "enumeration",
+      "enum": [
+        "Low",
+        "Medium",
+        "High",
+        "Urgent"
+      ],
+      "default": "Medium"
+    },
+    "notes": {
+      "type": "richtext",
+      "description": "Internal notes about lead"
+    },
+    "followUpDate": {
+      "type": "datetime",
+      "description": "When to follow up with lead"
+    },
+    "assignedTo": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "description": "Lead manager assigned to this lead"
+    },
+    "lastContactedAt": {
+      "type": "datetime"
+    },
+    "conversationHistory": {
+      "type": "component",
+      "repeatable": true,
+      "component": "common.message"
+    },
+    "estimatedValue": {
+      "type": "decimal",
+      "description": "Estimated annual premium value"
+    },
+    "consentGiven": {
+      "type": "boolean",
+      "default": false,
+      "description": "DPDP Act consent for communication"
+    },
+    "tags": {
+      "type": "component",
+      "repeatable": true,
+      "component": "common.tag"
+    },
+    "ipAddress": {
+      "type": "string",
+      "description": "IP address of lead source"
+    },
+    "userAgent": {
+      "type": "text",
+      "description": "Browser/device information"
+    }
+  }
+}
